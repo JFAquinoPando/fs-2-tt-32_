@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom"
 import { Menu } from "../componentes/Menu"
 import CarritoCabecera from "../componentes/CarritoHeader"
 import imagen from "./../assets/default-fallback-image.png";
+import axios from "axios";
 
 export const Interna = () => {
     const { id } = useParams()
@@ -12,11 +13,9 @@ export const Interna = () => {
 
     useEffect(() => {
         setCargando(true)
-        fetch(`${url}${id}`).then(
-            solicitud => solicitud.json()
-        ).then(
+        axios.get(`${url}${id}`).then(
             informacion => {
-                const { images, title, episodes, synopsis } = informacion.data
+                const { images, title, episodes, synopsis } = informacion.data.data
                 setDatos({
                     imagen: images.webp.image_url,
                     titulo: title,

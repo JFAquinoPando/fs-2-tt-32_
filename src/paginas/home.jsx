@@ -4,6 +4,9 @@ import CarritoCabecera from "../componentes/CarritoHeader"
 import { useEffect, useState } from 'react'
 import imagen from "./../assets/default-fallback-image.png"
 import Producto from "../componentes/Producto"
+import axios from "axios";
+
+
 export const Home = () => {
     const { idPagina } = useParams()
     const url = "https://api.jikan.moe/v4/anime?page="
@@ -25,11 +28,11 @@ export const Home = () => {
     useEffect(() => {
         /* solicitarDatos() */
         setCargando(true)
-        fetch(`${url}${pagina}`).then(
-            r => r.json()
-        ).then(
+        axios.get(`${url}${pagina}`).then(
             datos => {
-                setAnimes(datos.data || [])
+                console.log({datosUsar: datos.data});
+                
+                setAnimes(datos.data.data || [])
                 setCargando(false)
             }
         ).catch(
