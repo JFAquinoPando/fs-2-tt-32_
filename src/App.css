@@ -1,0 +1,82 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+
+.listado{
+  background-color: rgb(27, 0, 73);
+  color: whitesmoke;
+  margin-inline: auto;
+  width: 992px;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 3px dotted yellow;
+  padding: 32px;
+  border-radius: 99px;
+  gap: 32px;
+  a{
+    color: inherit;
+  }
+  article{
+    border: 1px solid black;
+    padding: 3px;
+    div.test{
+      overflow: hidden;
+      max-width: 300px;
+      aspect-ratio: 3/4;
+      margin-inline: auto;
+      img{
+        width: 100%;
+        object-fit: scale-down;
+      }
+    }
+  }
+}
+
+nav{
+  display: flex;
+  gap: 36px;
+  a{
+    color: whitesmoke;
+  }
+}
